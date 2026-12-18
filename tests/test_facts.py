@@ -61,3 +61,23 @@ def test_invented_details_are_reported():
     letter = "Zahlen Sie 93,00 EUR bis zum 08.01.2027."
     assert facts.unsupported("Pay 39 EUR by 1 August 2027 under § 5.", letter) == [
         "date 2027-08-01", "amount 39.00 EUR", "law reference § 5"]
+
+
+def test_any_number_label_is_a_reference_but_not_a_phone_number():
+    f = facts.extract("Versichertennummer: A123456789\nTelefonnummer: 0123 456789\nHausnummer: 12")
+    assert f["references"] == ["Versichertennummer: A123456789"]
+
+
+def test_spaetestens_am_is_a_stated_deadline():
+    f = facts.extract("Bitte zahlen Sie spätestens am 15.01.2027.")
+    assert [(d["date"], d["kind"]) for d in f["deadlines"]] == [("2027-01-15", "stated in the letter")]
+
+
+def test_binnen_einer_frist_von():
+    f = facts.extract("Datum: 03.12.2026\nBitte antworten Sie binnen einer Frist von vier Wochen.")
+    assert [d["date"] for d in f["deadlines"]] == ["2026-12-31"]
+
+
+def test_appointment_is_listed():
+    f = facts.extract("Bitte erscheinen Sie am 12. Januar 2027 um 9 Uhr. Ihr Schreiben vom 01.12.2026.")
+    assert [(d["date"], d["kind"]) for d in f["deadlines"]] == [("2027-01-12", "appointment")]
