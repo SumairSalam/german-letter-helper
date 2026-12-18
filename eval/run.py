@@ -135,7 +135,7 @@ def run_llm(letters: list[dict], versions: list[str], split: str) -> None:
                 explanation, tries = VERSIONS[v](ask, letter["letter"])
                 scores, details = score_explanation(letter, explanation)
             except Exception as error:  # a broken answer counts as wrong on every measure
-                explanation, tries, details = None, 0, {"error": str(error)}
+                explanation, tries, details = None, 0, {"error": str(error)[:500]}
                 scores = {"deadline": False, "amount": False, "no invented values": False}
             seconds = round(time.perf_counter() - start, 1)
             scores["seconds"] = seconds
