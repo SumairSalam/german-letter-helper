@@ -28,9 +28,11 @@ _NUM = r"(?:\d{1,3}(?:[., ]\d{3})+(?:[.,]\d{2})?|\d+(?:[.,]\d{2})?)(?!\d)"
 _AMOUNT = re.compile(rf"(?:€|\bEUR|\bEuro)\s?(?P<a>{_NUM})|(?<![\d.,])(?P<b>{_NUM})\s?(?:€|EUR\b|Euros?\b)", re.I)
 _PARAGRAPH = re.compile(r"§+\s*(\d+[a-z]?)")
 _IBAN = re.compile(r"\b[A-Z]{2}\d{2}(?:\s?\d{4}){4}\s?\d{2}\b")
+# Any label ending in -nummer or -zeichen (Versichertennummer, Benutzernummer, ...), but not
+# phone, fax, house or bank account numbers: those are not case references.
 _REFERENCE = re.compile(
-    r"\b(Aktenzeichen|Geschäftszeichen|Kassenzeichen|Steuernummer|Beitragsnummer|Kundennummer|"
-    r"Matrikelnummer|Vorgangsnummer|Rechnungsnummer|Unser Zeichen|Az\.)[ \t]*:?[ \t]*"
+    r"\b(Unser Zeichen|Az\.|(?!Telefon|Fax|Haus|Handy|Mobil|Konto)[A-ZÄÖÜ][\w\-]*(?:nummer|zeichen))"
+    r"[ \t]*:?[ \t]*"
     r"([A-Z0-9][A-Za-z0-9./\-]*(?:[ \t][A-Z0-9./\-]*\d[A-Za-z0-9./\-]*)*)"
 )
 
@@ -39,9 +41,12 @@ _NUMBER_WORDS = {
     "sechs": 6, "sieben": 7, "acht": 8, "zehn": 10, "vierzehn": 14,
 }
 _RELATIVE = re.compile(
-    rf"\b(?:innerhalb|binnen)\s+(?:von\s+)?(?P<n>\d+|{'|'.join(_NUMBER_WORDS)})\s+"
+    rf"\b(?:innerhalb|binnen)\s+(?:einer\s+Frist\s+)?(?:von\s+)?(?P<n>\d+|{'|'.join(_NUMBER_WORDS)})\s+"
     r"(?P<unit>Monat(?:s|en|e)?|Wochen?|Werktagen?|Tage[sn]?)\b", re.I)
-_UNTIL = re.compile(r"\bbis\s+(?:spätestens\s+)?(?:zum\s+)?(?:spätestens\s+)?\Z", re.I)
+# "bis zum", "bis spätestens zum", "spätestens am" directly before the date
+_UNTIL = re.compile(r"\b(?:bis|spätestens)\s+(?:(?:spätestens|zum|am)\s+)*\Z", re.I)
+# "am 12.01.2027 um 9:00 Uhr": an appointment the reader must attend
+_APPOINTMENT_AFTER = re.compile(r"\A\s+um\s+\d{1,2}(?:[:.]\d{2})?\s*Uhr", re.I)
 # "Datum: " or "Musterstadt, den " directly before the date
 _LETTER_DATE_BEFORE = re.compile(
     r"(?:\bDatum[ \t]*:?[ \t]*|^[A-ZÄÖÜ][\wäöüß .\-/()]*,[ \t]*(?:den[ \t]+)?)\Z", re.M)
@@ -66,12 +71,12 @@ def _iter_dates(text: str):
                 date(year or 2024, month, int(m["d"]))  # 2024 allows 29 February
             except ValueError:
                 continue
-            yield m.start(), year or 0, month, int(m["d"])
+            yield m.start(), year or 0, month, int(m["d"]), m.end()
 
 
 def find_dates(text: str) -> list[str]:
     """Full dates as ISO strings; dates without a year as '--MM-DD'."""
-    found = {f"{y}-{m:02}-{d:02}" if y else f"--{m:02}-{d:02}" for _, y, m, d in _iter_dates(text)}
+    found = {f"{y}-{m:02}-{d:02}" if y else f"--{m:02}-{d:02}" for _, y, m, d, _ in _iter_dates(text)}
     return sorted(found)
 
 
@@ -98,7 +103,7 @@ def find_paragraphs(text: str) -> list[str]:
 
 def find_letter_date(text: str) -> str | None:
     """Only returns a date that is clearly marked as the letter's own date."""
-    for start, y, m, d in sorted(_iter_dates(text)):
+    for start, y, m, d, _ in sorted(_iter_dates(text)):
         if y and _LETTER_DATE_BEFORE.search(text[:start]):
             return date(y, m, d).isoformat()
     return None
@@ -141,9 +146,13 @@ def _context(text: str, start: int, end: int) -> str:
 
 def find_deadlines(text: str, letter_date: str | None) -> list[dict]:
     deadlines = []
-    for start, y, m, d in sorted(_iter_dates(text)):
-        if y and _UNTIL.search(text[max(0, start - 40):start]):
-            deadlines.append({"date": date(y, m, d).isoformat(), "kind": "stated in the letter",
+    for start, y, m, d, end in sorted(_iter_dates(text)):
+        if not y:
+            continue
+        kind = ("stated in the letter" if _UNTIL.search(text[max(0, start - 40):start]) else
+                "appointment" if _APPOINTMENT_AFTER.search(text[end:end + 30]) else None)
+        if kind:
+            deadlines.append({"date": date(y, m, d).isoformat(), "kind": kind,
                               "phrase": _context(text, start, start + 12)})
     for m in _RELATIVE.finditer(text):
         n = _NUMBER_WORDS.get(m["n"].lower()) or int(m["n"])

@@ -95,8 +95,8 @@ def _build_reply(state: State) -> str:
     ] if part)
 
 
-def build_graph(ask=ask_llm, call_tools=call_mcp):
-    """`ask` and `call_tools` can be replaced in tests."""
+def build_graph(ask=ask_llm, call_tools=call_mcp, max_tries=MAX_TRIES):
+    """`ask` and `call_tools` can be replaced in tests; the evaluation sets `max_tries=1` to turn off retries."""
 
     def read(state: State) -> State:
         if state.get("letter"):
@@ -140,7 +140,7 @@ Word meanings:
         return {"explain_problems": fact_rules.unsupported(text, state["letter"], extra_dates=calculated)}
 
     def after_explanation(state: State) -> Literal["explain", "review"]:
-        return "explain" if state["explain_problems"] and state["explain_tries"] < MAX_TRIES else "review"
+        return "explain" if state["explain_problems"] and state["explain_tries"] < max_tries else "review"
 
     def review(state: State) -> Command[Literal["draft", "__end__"]]:
         answer = interrupt({"step": "review"})
@@ -190,7 +190,7 @@ Put the student's message into polite, formal German, written as the student ("i
 
     def after_draft(state: State) -> Literal["draft", "translate_back"]:
         wrong = state["draft_problems"] or state["draft_missing"]
-        return "draft" if wrong and state["draft_tries"] < MAX_TRIES else "translate_back"
+        return "draft" if wrong and state["draft_tries"] < max_tries else "translate_back"
 
     def translate_back(state: State) -> State:
         # One call per sentence: the code guarantees that no sentence is skipped. The translator
