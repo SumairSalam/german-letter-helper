@@ -67,9 +67,9 @@ fix it. Milestones 2 to 4 address this.
 Work on one milestone at a time. Before coding, propose a short design and wait for approval.
 
 1. **Version 1: done.** App, MCP server, graph, rule checks, tests.
-2. **Evaluation set.** 20-30 invented letters as JSON with correct deadline, amount due, required
-   actions and consequences. A script `eval/run.py` reports scores per model. Save the baseline.
-   Keep some letters aside as a test set that is not used for tuning prompts.
+2. **Evaluation set: done.** 24 invented letters in `eval/letters.json` (16 dev, 8 test), scored by
+   `eval/run.py`. Results are in `eval/results/` and the README. The test split has been run once; do not
+   use its results for tuning.
 3. **Model comparison.** Run the evaluation with `llama3.2:3b` and at least one larger model. Report
    quality and time in the README.
 4. **Meaning check.** A new node after `check_explanation` asks for each claim: does the letter support

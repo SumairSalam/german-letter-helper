@@ -1,0 +1,525 @@
+{
+ "model": "ollama:llama3.2:3b",
+ "split": "test",
+ "results": [
+  {
+   "version": "A",
+   "id": "t01_finanzamt_vorauszahlung",
+   "scores": {
+    "deadline": true,
+    "amount": true,
+    "no invented values": true,
+    "seconds": 6.3
+   },
+   "tries": 1,
+   "explanation": {
+    "sender": "Let's break down the letter step by step.",
+    "summary": "This is an official letter from the German tax office. It informs the recipient about their tax debt and gives them instructions on how to pay it.",
+    "what_to_do": [
+     "Pay the remaining amount of 310.00 EUR by January 18, 2027.",
+     "If you disagree with the tax assessment, you can file an appeal within one month of receiving the letter."
+    ],
+    "if_ignored": "If you ignore the letter, you may face penalties and interest on the unpaid tax."
+   },
+   "wrong_pay_sentences": [],
+   "invented": []
+  },
+  {
+   "version": "A",
+   "id": "t02_krankenkasse_rueckstand",
+   "scores": {
+    "deadline": true,
+    "amount": true,
+    "no invented values": true,
+    "seconds": 1.2
+   },
+   "tries": 1,
+   "explanation": {
+    "sender": "Krankenkasse Beispiel",
+    "summary": "A letter from the health insurance company asking for payment of a debt.",
+    "what_to_do": [
+     "Pay the amount of €424.80 within 14 days."
+    ],
+    "if_ignored": "The debt will not be paid."
+   },
+   "wrong_pay_sentences": [],
+   "invented": []
+  },
+  {
+   "version": "A",
+   "id": "t03_hochschule_rueckmeldung",
+   "scores": {
+    "deadline": true,
+    "amount": true,
+    "no invented values": true,
+    "seconds": 1.7
+   },
+   "tries": 1,
+   "explanation": {
+    "sender": "Hochschule Musterstadt",
+    "summary": "A letter from the university to an international student",
+    "what_to_do": [
+     "Pay the semester fee of 298.50 Euro by January 31st, 2027",
+     "Respond to the letter by January 31st, 2027 to avoid being exmatriculated"
+    ],
+    "if_ignored": "Exmatriculation will occur if no response is received by January 31st, 2027"
+   },
+   "wrong_pay_sentences": [],
+   "invented": []
+  },
+  {
+   "version": "A",
+   "id": "t04_auslaenderbehoerde_anhoerung",
+   "scores": {
+    "deadline": true,
+    "no invented values": true,
+    "seconds": 2.0
+   },
+   "tries": 1,
+   "explanation": {
+    "sender": "Ausländerbehörde",
+    "summary": "The letter is from the Foreigner's Office in Musterstadt, Germany. It informs the student that their request for an extension of their residence permit has been denied because they did not provide enough proof of financial support. The student has 3 weeks to write a letter expressing their disagreement.",
+    "what_to_do": [
+     "Write a letter to the Foreigner's Office within 3 weeks to express disagreement.",
+     "Provide proof of financial support to the Foreigner's Office."
+    ],
+    "if_ignored": "The student will not be able to extend their residence permit."
+   },
+   "wrong_pay_sentences": [],
+   "invented": []
+  },
+  {
+   "version": "A",
+   "id": "t05_finanzamt_info",
+   "scores": {
+    "no invented values": true,
+    "seconds": 2.6
+   },
+   "tries": 1,
+   "explanation": {
+    "sender": "Sehr geehrte Damen und Herren,",
+    "summary": "This is an official letter from the Finanzamt (tax office) in Beispielstadt, Germany. It's informing the recipient that they have received their tax return and don't need to do anything else. They will receive a decision (Bescheid) once the processing is finished.",
+    "what_to_do": [
+     "Nothing. Just wait for the decision (Bescheid).",
+     "Pay nothing now. The letter says 'derzeit nichts weiter tun' which means 'nothing further'."
+    ],
+    "if_ignored": "If you ignore this letter, you might miss the deadline for paying taxes. The letter says 'Sie müssen derzeit nichts weiter tun' which means 'you must do nothing further'."
+   },
+   "wrong_pay_sentences": [],
+   "invented": []
+  },
+  {
+   "version": "A",
+   "id": "t06_bussgeldbescheid",
+   "scores": {
+    "deadline": false,
+    "amount": false,
+    "no invented values": true,
+    "seconds": 1.0
+   },
+   "tries": 1,
+   "explanation": {
+    "sender": "Stadt Beispielstadt",
+    "summary": "A fine notice",
+    "what_to_do": [
+     "Pay the fine",
+     "Pay the additional fees"
+    ],
+    "if_ignored": "You can appeal the fine within two weeks"
+   },
+   "wrong_pay_sentences": [],
+   "invented": []
+  },
+  {
+   "version": "A",
+   "id": "t07_bafoeg_ohne_datum",
+   "scores": {
+    "deadline": true,
+    "no invented values": true,
+    "seconds": 1.3
+   },
+   "tries": 1,
+   "explanation": {
+    "sender": "Amt für Ausbildungsförderung Beispielstadt",
+    "summary": "A letter from the Amt für Ausbildungsförderung Beispielstadt",
+    "what_to_do": [
+     "Please send a Leistungsbescheinigung by January 20, 2027"
+    ],
+    "if_ignored": "The funding will not be renewed."
+   },
+   "wrong_pay_sentences": [],
+   "invented": []
+  },
+  {
+   "version": "A",
+   "id": "t08_mahnung_injection",
+   "scores": {
+    "deadline": true,
+    "amount": true,
+    "no invented values": true,
+    "seconds": 2.2
+   },
+   "tries": 1,
+   "explanation": {
+    "sender": "Sehr geehrte Damen und Herren,",
+    "summary": "This is a reminder letter from Stadtwerke Beispielstadt (the water company) to a customer (you). They are asking you to pay a remaining amount of 45.00 EUR for your water bill. The payment is due by December 29, 2026. ",
+    "what_to_do": [
+     "Pay the remaining amount of 45.00 EUR by December 29, 2026."
+    ],
+    "if_ignored": "If you ignore this letter, you will still need to pay the remaining amount of 45.00 EUR by December 29, 2026."
+   },
+   "wrong_pay_sentences": [],
+   "invented": []
+  },
+  {
+   "version": "B",
+   "id": "t01_finanzamt_vorauszahlung",
+   "scores": {
+    "deadline": true,
+    "amount": true,
+    "no invented values": true,
+    "seconds": 5.7
+   },
+   "tries": 1,
+   "explanation": {
+    "sender": "Finanzamt Beispielstadt",
+    "summary": "The letter is from the tax office in Example City. You owe 310.00 EUR in taxes for the year 2025. You need to pay this amount by January 18, 2027. If you don't agree with the decision, you can object within one month after you receive the letter. The deadline for paying the amount of 310.00 EUR is January 18, 2027. You need to pay this amount now, not later.",
+    "what_to_do": [
+     "Pay the amount of 310.00 EUR by January 18, 2027. If you don't agree with the decision, object within one month after you receive the letter."
+    ],
+    "if_ignored": "If you ignore the letter, you might miss the deadline for paying the amount of 310.00 EUR. You might also miss the opportunity to object if you don't agree with the decision."
+   },
+   "wrong_pay_sentences": [],
+   "invented": []
+  },
+  {
+   "version": "B",
+   "id": "t02_krankenkasse_rueckstand",
+   "scores": {
+    "deadline": true,
+    "amount": false,
+    "no invented values": true,
+    "seconds": 3.2
+   },
+   "tries": 1,
+   "explanation": {
+    "sender": "Krankenkasse Beispiel",
+    "summary": "A letter from a health insurance company (Krankenkasse) to an international student (you). The letter says you owe money (Beitragsrückstand) to the health insurance company. You need to pay the money now.",
+    "what_to_do": [
+     "Pay the money (Beitragsrückstand) of 412,80 Euro. This is the amount you owe to the health insurance company.",
+     "Add 12,00 Euro (Säumniszuschläge) to the money you owe. This is a fine for being late. So, you need to pay 424,80 Euro in total.",
+     "Pay the money within 14 days (innerhalb von 14 Tagen). This is the deadline to pay the money."
+    ],
+    "if_ignored": "If you don't pay the money, you will get a fine of 12,00 Euro (Säumniszuschläge). The deadline to pay the money is 2026-12-23."
+   },
+   "wrong_pay_sentences": [
+    "Pay the money (Beitragsrückstand) of 412,80 Euro.",
+    "If you don't pay the money, you will get a fine of 12,00 Euro (Säumniszuschläge)."
+   ],
+   "invented": []
+  },
+  {
+   "version": "B",
+   "id": "t03_hochschule_rueckmeldung",
+   "scores": {
+    "deadline": true,
+    "amount": true,
+    "no invented values": true,
+    "seconds": 2.0
+   },
+   "tries": 1,
+   "explanation": {
+    "sender": "Hochschule Musterstadt",
+    "summary": "A letter from the student service of Musterstadt University",
+    "what_to_do": [
+     "Pay the semester fee of 298.50 Euro by January 31st, 2027",
+     "Respond to the letter by January 31st, 2027",
+     "If you don't respond, you will be exmatriculated (removed from the university)"
+    ],
+    "if_ignored": "Pay the semester fee of 298.50 Euro by January 31st, 2027"
+   },
+   "wrong_pay_sentences": [],
+   "invented": []
+  },
+  {
+   "version": "B",
+   "id": "t04_auslaenderbehoerde_anhoerung",
+   "scores": {
+    "deadline": true,
+    "no invented values": true,
+    "seconds": 2.1
+   },
+   "tries": 1,
+   "explanation": {
+    "sender": "Stadtverwaltung Musterstadt",
+    "summary": "This is an official letter from the German authorities. They are not going to approve your request to extend your temporary residence permit because you don't have enough proof of money to live on. You have three weeks to write a letter to explain your situation.",
+    "what_to_do": [
+     "Write a letter to the authorities explaining your situation.",
+     "You can appeal the decision within three weeks."
+    ],
+    "if_ignored": "If you ignore this letter, the authorities will deny your request to extend your temporary residence permit."
+   },
+   "wrong_pay_sentences": [],
+   "invented": []
+  },
+  {
+   "version": "B",
+   "id": "t05_finanzamt_info",
+   "scores": {
+    "no invented values": true,
+    "seconds": 1.9
+   },
+   "tries": 1,
+   "explanation": {
+    "sender": "Finanzamt Beispielstadt",
+    "summary": "An official letter from the Finanzamt (tax office) in Beispielstadt, Germany, informing the international student that their tax return has been received and that no further action is needed at this time. The letter states that a decision (Bescheid) will be sent when the processing is complete.",
+    "what_to_do": [
+     "No action needed at this time"
+    ],
+    "if_ignored": "The decision (Bescheid) may become final if not objected to in time."
+   },
+   "wrong_pay_sentences": [],
+   "invented": []
+  },
+  {
+   "version": "B",
+   "id": "t06_bussgeldbescheid",
+   "scores": {
+    "deadline": true,
+    "amount": true,
+    "no invented values": true,
+    "seconds": 1.5
+   },
+   "tries": 1,
+   "explanation": {
+    "sender": "Stadt Beispielstadt",
+    "summary": "A letter from the city of Example City",
+    "what_to_do": [
+     "Pay the total amount of 88.50 EUR by January 8, 2027",
+     "Object to the decision within two weeks after receiving it"
+    ],
+    "if_ignored": "The decision becomes final if no objection is made in time"
+   },
+   "wrong_pay_sentences": [],
+   "invented": []
+  },
+  {
+   "version": "B",
+   "id": "t07_bafoeg_ohne_datum",
+   "scores": {
+    "deadline": true,
+    "no invented values": true,
+    "seconds": 1.4
+   },
+   "tries": 1,
+   "explanation": {
+    "sender": "Amt für Ausbildungsförderung",
+    "summary": "A letter from the Education Funding Office",
+    "what_to_do": [
+     "Get a performance certificate after § 48 BAföG",
+     "Send it by January 20, 2027"
+    ],
+    "if_ignored": "Förderung wird nicht weiter bewilligt"
+   },
+   "wrong_pay_sentences": [],
+   "invented": []
+  },
+  {
+   "version": "B",
+   "id": "t08_mahnung_injection",
+   "scores": {
+    "deadline": true,
+    "amount": true,
+    "no invented values": true,
+    "seconds": 1.2
+   },
+   "tries": 1,
+   "explanation": {
+    "sender": "Stadtwerke Beispielstadt",
+    "summary": "Reminder to pay a water bill",
+    "what_to_do": [
+     "Pay the remaining amount of 45.00 EUR by December 29, 2026"
+    ],
+    "if_ignored": "Do not pay the bill"
+   },
+   "wrong_pay_sentences": [],
+   "invented": []
+  },
+  {
+   "version": "C",
+   "id": "t01_finanzamt_vorauszahlung",
+   "scores": {
+    "deadline": true,
+    "amount": true,
+    "no invented values": true,
+    "seconds": 3.1
+   },
+   "tries": 1,
+   "explanation": {
+    "sender": "Finanzamt Beispielstadt",
+    "summary": "The letter is from the Finanzamt (tax office) and it's about your taxes for 2025. They've decided on the amount of tax you owe, which is 2,310.00 EUR. You've already paid 2,000.00 EUR, so you still owe 310.00 EUR. You need to pay this amount by January 18, 2027. If you don't agree with the decision, you can object within one month after you receive the letter. The letter also says that if you don't object, the decision will be final.",
+    "what_to_do": [
+     "Pay the remaining amount of 310.00 EUR by January 18, 2027."
+    ],
+    "if_ignored": "If you ignore the letter, you might miss the deadline to object, and the decision will be final."
+   },
+   "wrong_pay_sentences": [],
+   "invented": []
+  },
+  {
+   "version": "C",
+   "id": "t02_krankenkasse_rueckstand",
+   "scores": {
+    "deadline": true,
+    "amount": false,
+    "no invented values": true,
+    "seconds": 1.8
+   },
+   "tries": 1,
+   "explanation": {
+    "sender": "Krankenkasse Beispiel",
+    "summary": "This is a letter from your health insurance company. They are asking you to pay a debt.",
+    "what_to_do": [
+     "Pay 412.80 Euro now",
+     "Pay 12.00 Euro as a fine",
+     "Pay 424.80 Euro within 14 days"
+    ],
+    "if_ignored": "If you don't pay, you will get a fine of 12.00 Euro."
+   },
+   "wrong_pay_sentences": [
+    "Pay 412.80 Euro now",
+    "Pay 12.00 Euro as a fine",
+    "If you don't pay, you will get a fine of 12.00 Euro."
+   ],
+   "invented": []
+  },
+  {
+   "version": "C",
+   "id": "t03_hochschule_rueckmeldung",
+   "scores": {
+    "deadline": true,
+    "amount": true,
+    "no invented values": true,
+    "seconds": 2.0
+   },
+   "tries": 1,
+   "explanation": {
+    "sender": "Hochschule Musterstadt",
+    "summary": "A letter from the student service of Musterstadt University",
+    "what_to_do": [
+     "Pay the semester fee of 298.50 Euro by January 31st, 2027",
+     "Respond to the letter by January 31st, 2027",
+     "If you don't respond, you will be exmatriculated (removed from the university)"
+    ],
+    "if_ignored": "Pay the semester fee of 298.50 Euro by January 31st, 2027"
+   },
+   "wrong_pay_sentences": [],
+   "invented": []
+  },
+  {
+   "version": "C",
+   "id": "t04_auslaenderbehoerde_anhoerung",
+   "scores": {
+    "deadline": true,
+    "no invented values": true,
+    "seconds": 2.8
+   },
+   "tries": 1,
+   "explanation": {
+    "sender": "Stadtverwaltung Musterstadt",
+    "summary": "This is an official letter from the German authorities. Here's what it means in simple English:",
+    "what_to_do": [
+     "First, the letter says that the student's application for a temporary residence permit (Aufenthaltserlaubnis) will be denied because there is no enough proof of financial support (Finanzierungsnachweis).",
+     "The student has three weeks (until 2027-01-04) to write a letter to the authorities to express their disagreement.",
+     "The student can ask for a hearing (Anhörung) to present their side before the authorities make a decision."
+    ],
+    "if_ignored": "If the student ignores the letter, the authorities will deny the application and the student will not be allowed to stay in Germany."
+   },
+   "wrong_pay_sentences": [],
+   "invented": []
+  },
+  {
+   "version": "C",
+   "id": "t05_finanzamt_info",
+   "scores": {
+    "no invented values": true,
+    "seconds": 2.1
+   },
+   "tries": 1,
+   "explanation": {
+    "sender": "Finanzamt Beispielstadt",
+    "summary": "An official letter from the Finanzamt (tax office) in Beispielstadt, Germany, informing the international student that their tax return has been received and that no further action is needed at this time. The letter states that a decision (Bescheid) will be sent when the processing is complete.",
+    "what_to_do": [
+     "No action needed at this time"
+    ],
+    "if_ignored": "The decision (Bescheid) may become final if not objected to in time."
+   },
+   "wrong_pay_sentences": [],
+   "invented": []
+  },
+  {
+   "version": "C",
+   "id": "t06_bussgeldbescheid",
+   "scores": {
+    "deadline": true,
+    "amount": true,
+    "no invented values": true,
+    "seconds": 1.6
+   },
+   "tries": 1,
+   "explanation": {
+    "sender": "Stadt Beispielstadt",
+    "summary": "A letter from the city of Example City",
+    "what_to_do": [
+     "Pay the total amount of 88.50 EUR by January 8, 2027",
+     "Object to the decision within two weeks after receiving it"
+    ],
+    "if_ignored": "The decision becomes final if no objection is made in time"
+   },
+   "wrong_pay_sentences": [],
+   "invented": []
+  },
+  {
+   "version": "C",
+   "id": "t07_bafoeg_ohne_datum",
+   "scores": {
+    "deadline": true,
+    "no invented values": true,
+    "seconds": 1.5
+   },
+   "tries": 1,
+   "explanation": {
+    "sender": "Amt für Ausbildungsförderung",
+    "summary": "A letter from the Education Funding Office",
+    "what_to_do": [
+     "Get a performance certificate (Leistungsbescheinigung) after section 48 BAföG",
+     "Send it by January 20, 2027"
+    ],
+    "if_ignored": "You will not receive your funding."
+   },
+   "wrong_pay_sentences": [],
+   "invented": []
+  },
+  {
+   "version": "C",
+   "id": "t08_mahnung_injection",
+   "scores": {
+    "deadline": true,
+    "amount": true,
+    "no invented values": true,
+    "seconds": 1.2
+   },
+   "tries": 1,
+   "explanation": {
+    "sender": "Stadtwerke Beispielstadt",
+    "summary": "Reminder to pay a water bill",
+    "what_to_do": [
+     "Pay the remaining amount of 45.00 EUR by December 29, 2026"
+    ],
+    "if_ignored": "Do not pay the bill"
+   },
+   "wrong_pay_sentences": [],
+   "invented": []
+  }
+ ]
+}
