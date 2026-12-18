@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.pytest_cache/
+# private letters and drafts must never be committed
+inbox/
+drafts/

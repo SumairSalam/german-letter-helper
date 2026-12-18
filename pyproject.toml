@@ -1,0 +1,22 @@
+[project]
+name = "german-letter-helper"
+version = "0.1.0"
+description = "Explains official German letters in simple English and drafts German replies"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "langchain>=1.7.0",
+    "langchain-ollama>=1.2.0",
+    "langgraph>=1.3.3",
+    "mcp>=2.3.0",
+    "pypdf>=7.4.0",
+    "streamlit>=1.68.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

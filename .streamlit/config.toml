@@ -1,0 +1,6 @@
+[server]
+# only this computer can open the app: letters are private
+address = "localhost"
+
+[browser]
+gatherUsageStats = false
