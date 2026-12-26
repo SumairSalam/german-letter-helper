@@ -7,7 +7,7 @@ from pathlib import Path
 import streamlit as st
 from langgraph.types import Command
 
-from letter_helper.graph import build_graph
+from letter_helper.graph import TRANSLATION_FAILED, build_graph
 from letter_helper.llm import IS_LOCAL, MODEL
 
 ROOT = Path(__file__).parent
@@ -142,6 +142,9 @@ def approve_reply(state: dict) -> None:
     st.write("**Is this what you want to say?** Check every sentence.")
     st.write(f"You asked for: _{state['wishes']}_")
     st.table([{"German": p["german"], "Meaning in English": p["english"]} for p in state["back_translation"]])
+    if any(p["english"] == TRANSLATION_FAILED for p in state["back_translation"]):
+        st.error("Some sentences could not be translated. Ask someone who speaks German to check them "
+                 "before you use this reply.")
     st.caption("This translation is of the AI draft. It does not update when you edit the text above.")
     if st.button("Approve and save", type="primary"):
         resume({"action": "save", "reply": reply})

@@ -4,6 +4,7 @@ read -> analyse -> explain <-> check -> [YOU review] -> draft <-> check
      -> translate back -> [YOU approve] -> save
 """
 
+import logging
 import re
 from datetime import date
 from typing import Literal, TypedDict
@@ -17,7 +18,16 @@ from letter_helper import facts as fact_rules
 from letter_helper.llm import ask as ask_llm
 from letter_helper.mcp_client import call_tools as call_mcp
 
+log = logging.getLogger(__name__)
+
 MAX_TRIES = 3
+TRANSLATION_FAILED = "Translation failed. Check this sentence yourself."
+# The second prompt is worded differently: a local model that gets stuck on a prompt gets stuck on it again.
+TRANSLATE_PROMPTS = (
+    "Translate this German text into simple English, exactly as it is:\n\n{german}",
+    "What does the German text below mean in simple English? Give only the translation.\n\n"
+    "<german>\n{german}\n</german>",
+)
 
 
 class Explanation(BaseModel):
@@ -80,6 +90,16 @@ def split_sentences(text: str) -> list[str]:
     """Simple splitter. Three letters before the full stop avoids 'z. B.' and '5. Januar'."""
     parts = re.split(r"(?<=[a-zäöüß]{3}[.!?])\s+|\n+", text)
     return [part.strip() for part in parts if part.strip()]
+
+
+def _translate(ask, german: str) -> str:
+    """One stuck sentence must not lose the whole reply, so a failure is shown to the user instead."""
+    for prompt in TRANSLATE_PROMPTS:
+        try:
+            return ask(Translation, prompt.format(german=german)).english
+        except Exception as error:  # each model provider raises its own error types
+            log.warning("Translation failed: %s", type(error).__name__)  # no letter text in the log
+    return TRANSLATION_FAILED
 
 
 def _build_reply(state: State) -> str:
@@ -195,10 +215,8 @@ Put the student's message into polite, formal German, written as the student ("i
     def translate_back(state: State) -> State:
         # One call per sentence: the code guarantees that no sentence is skipped. The translator
         # does not see what the student asked for, so it cannot "correct" a drafting mistake.
-        pairs = []
-        for german in [state["subject"], *split_sentences(state["body"])]:
-            answer = ask(Translation, f"Translate this German text into simple English, exactly as it is:\n\n{german}")
-            pairs.append({"german": german, "english": answer.english})
+        pairs = [{"german": german, "english": _translate(ask, german)}
+                 for german in [state["subject"], *split_sentences(state["body"])]]
         return {"reply": _build_reply(state), "back_translation": pairs}
 
     def approve(state: State) -> Command[Literal["save", "draft", "__end__"]]:

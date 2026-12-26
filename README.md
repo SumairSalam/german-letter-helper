@@ -23,6 +23,7 @@ read -> analyse -> explain <-> check -> YOU review -> draft <-> check -> transla
 - Dates, amounts, laws and IBANs that the LLM invents go back for correction, up to 3 tries. What remains is shown in red.
 - Dates and amounts you give must appear in the draft.
 - Every German sentence is translated back separately, so you can check what you would be saying.
+- If the model gets stuck on a sentence, the app tries once more with another prompt. If that fails too, it says so.
 - Calculated deadlines count from the date on the letter, which is earlier than the legal deadline usually is.
 
 **The checks do not understand meaning.** A correct number in a wrong sentence passes. For example,
