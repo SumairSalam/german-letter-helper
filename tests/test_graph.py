@@ -3,7 +3,8 @@
 import pytest
 from langgraph.types import Command
 
-from letter_helper.graph import MAX_TRIES, Draft, Explanation, Translation, build_graph, split_sentences
+from letter_helper.graph import (MAX_TRIES, TRANSLATION_FAILED, Draft, Explanation, Translation, build_graph,
+                                 split_sentences)
 from letter_helper.mcp_client import call_tools
 
 CONFIG = {"configurable": {"thread_id": "1"}}
@@ -88,6 +89,33 @@ def test_every_sentence_is_translated():
     assert len(split_sentences(body)) == 3
     graph, _ = start(FakeLLM(bodies=(body,)))
     assert len(resume(graph, REPLY)["back_translation"]) == 4  # subject + 3 sentences
+
+
+def test_failed_translation_is_tried_once_more():
+    def llm(schema, prompt):
+        if schema is Translation and not fake.prompts[Translation]:
+            fake.prompts[Translation].append(prompt)
+            raise RuntimeError("token repeat limit reached")
+        return fake(schema, prompt)
+    fake = FakeLLM()
+    graph, _ = start(llm)
+    pairs = resume(graph, REPLY)["back_translation"]
+    assert [pair["english"] for pair in pairs] == ["I am sending the documents."] * 2
+    first, second = fake.prompts[Translation][:2]
+    assert first != second and "Unterlagen" in second  # the same prompt would fail again
+
+
+def test_translation_that_keeps_failing_is_shown_to_the_user():
+    def llm(schema, prompt):
+        if schema is Translation and "Ich sende" in prompt:
+            raise RuntimeError("token repeat limit reached")
+        return fake(schema, prompt)
+    fake = FakeLLM()
+    graph, _ = start(llm)
+    pairs = resume(graph, REPLY)["back_translation"]
+    assert graph.get_state(CONFIG).next == ("approve",)
+    assert pairs[1] == {"german": "Ich sende die Unterlagen.", "english": TRANSLATION_FAILED}
+    assert pairs[0]["english"] == "I am sending the documents."
 
 
 def test_greeting_is_not_used_as_subject():
